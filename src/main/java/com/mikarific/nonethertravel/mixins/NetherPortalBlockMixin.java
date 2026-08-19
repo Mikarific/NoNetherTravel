@@ -30,20 +30,14 @@ public class NetherPortalBlockMixin {
 
     @Inject(method = "createDimensionTransition", at = @At("RETURN"), cancellable = true)
     private static void changeTeleportPosition(ServerLevel newLevel, BlockUtil.FoundRectangle foundRectangle, Direction.Axis portalAxis, Vec3 offset, Entity entity, TeleportTransition.PostTeleportTransition postTeleportTransition, CallbackInfoReturnable<TeleportTransition> cir) {
-        System.out.println("TEST1");
-
         boolean leavingNether = newLevel.dimension() == Level.OVERWORLD;
         if (!leavingNether) return;
-
-        System.out.println("TEST2");
 
         if (entity instanceof ThrownEnderpearl) {
             cir.setReturnValue(null);
             cir.cancel();
             return;
         }
-
-        System.out.println("TEST3");
 
         Set<ServerPlayer> players = getPlayersRidingEntity(entity);
         if (players.isEmpty()) return;
@@ -53,20 +47,14 @@ public class NetherPortalBlockMixin {
             return;
         }
 
-        System.out.println("TEST4");
-
         ServerPlayer player = players.iterator().next();
         Vec3 enteredNetherPos = ((ServerPlayerAccessor) player).getEnteredNetherPosition();
         if (enteredNetherPos == null) return;
-
-        System.out.println("TEST5");
 
         TeleportTransition oldTarget = cir.getReturnValue();
         Vec3 oldPos = oldTarget.position();
         boolean closeEnough = oldPos.x() > enteredNetherPos.x() - 8 && oldPos.x() < enteredNetherPos.x() + 8 && oldPos.z() > enteredNetherPos.z() - 8 && oldPos.z() < enteredNetherPos.z() + 8;
         if (closeEnough) return;
-
-        System.out.println("TEST6");
 
         cir.setReturnValue(new TeleportTransition(oldTarget.newLevel(), enteredNetherPos, oldTarget.deltaMovement(), oldTarget.yRot(), oldTarget.xRot(), oldTarget.postTeleportTransition()));
     }
