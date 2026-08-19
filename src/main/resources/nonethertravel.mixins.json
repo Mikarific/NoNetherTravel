@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.mikarific.nonethertravel.mixins",
+  "compatibilityLevel": "JAVA_25",
+  "server": [
+    "NetherPortalBlockMixin",
+    "PortalForcerMixin",
+    "ServerPlayerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

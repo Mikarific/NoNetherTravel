@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nonethertravel",
+  "version": "${version}",
+  "name": "NoNetherTravel",
+  "description": "Always exit through the nether portal you entered from.",
+  "authors": ["Mikarific"],
+  "contact": {
+    "repo": "https://github.com/Mikarific/NoNetherTravel"
+  },
+  "license": "MIT",
+  "icon": "assets/nonethertravel/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "server": [
+      "com.mikarific.nonethertravel.NoNetherTravel"
+    ]
+  },
+  "mixins": [
+    "nonethertravel.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
